@@ -1,0 +1,30 @@
+{
+  "name": "whatsapp-automator",
+  "version": "1.0.0",
+  "description": "Electron app to join WhatsApp groups via invite links and send scheduled messages (Linux)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --linux AppImage"
+  },
+  "author": "Você",
+  "license": "MIT",
+  "dependencies": {
+    "electron-store": "^8.2.0",
+    "puppeteer": "^24.30.0",
+    "whatsapp-web.js": "^1.34.2"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.whatsapp.automator",
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Utility"
+    }
+  }
+}

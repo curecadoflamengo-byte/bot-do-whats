@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>WhatsApp Automator</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 16px; }
+      textarea { width: 100%; height: 140px; }
+      input, button, select { padding: 8px; margin: 6px 0; }
+      .box { border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+      .log { height: 160px; overflow: auto; background:#f9f9f9; padding:8px; border-radius:6px }
+      #imagePreview img { max-width: 180px; border-radius: 6px; }
+      #removeImage { font-size: 11px; padding: 2px 6px; }
+    </style>
+  </head>
+  <body>
+    <h2>WhatsApp Automator — Linux (Electron)</h2>
+
+    <!-- 1) ENTRAR EM GRUPOS -->
+    <div class="box">
+      <h3>1) Entrar em grupos</h3>
+      <textarea id="links" placeholder="https://chat.whatsapp.com/..."></textarea>
+      <label>Delay entre entradas (ms):</label>
+      <input id="delay" type="number" value="3000" />
+      <br/>
+      <button id="btnJoin">Entrar nos grupos</button>
+      <div id="joinStatus"></div>
+    </div>
+
+    <!-- 2) ENVIO DE MENSAGENS -->
+    <div class="box">
+      <h3>2) Envio de mensagens</h3>
+      <label>Alvos (uma por linha):</label>
+      <textarea id="targets" placeholder="Grupo 1\nGrupo 2"></textarea>
+
+      <label>Mensagem:</label>
+      <textarea id="message" placeholder="Sua mensagem aqui"></textarea>
+
+      <!-- CAMPO DE IMAGEM -->
+      <label>Imagem (opcional):</label>
+      <input type="file" id="imageInput" accept="image/*" />
+      <div id="imagePreview" style="margin: 8px 0; display: none;">
+        <img id="previewImg" />
+        <button id="removeImage">Remover</button>
+      </div>
+
+      <div>
+        <label>Intervalo (min):</label>
+        <input id="interval" type="number" value="60" />
+        <label><input type="checkbox" id="randomize" /> Randomizar</label>
+      </div>
+
+      <button id="btnSendNow">Enviar Agora (1 alvo)</button>
+      <button id="btnStart">Iniciar envio programado</button>
+      <button id="btnStop">Parar eneeeeeee</button>
+    </div>
+
+    <!-- LOGS -->
+    <div class="box">
+      <h3>Logs</h3>
+      <div class="log" id="log"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
